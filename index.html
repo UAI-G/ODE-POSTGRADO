@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UAI · ODE Postgrado 2026 · Magíster y Doctorado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+:root {
+  --teal-deep: #0a3a3f;
+  --teal-mid: #1d6068;
+  --teal-light: #4ba3a8;
+  --teal-pale: #b8dde0;
+  --cream: #f7f5f0;
+  --paper: #fafaf7;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-fade: #888;
+  --line: #e5e3dd;
+  --accent-warm: #c97f4a;
+  --accent-rose: #b85470;
+  --accent-gold: #c8a256;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Top bar */
+.topbar {
+  background: var(--teal-deep);
+  color: white;
+  padding: 14px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.topbar .logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.topbar .logo-mark {
+  background: var(--teal-light);
+  color: var(--teal-deep);
+  padding: 4px 8px;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+.topbar .meta {
+  color: var(--teal-pale);
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, var(--teal-deep) 0%, var(--teal-mid) 60%, var(--teal-light) 130%);
+  color: white;
+  padding: 80px 60px 90px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(184,221,224,0.15) 0%, transparent 70%);
+}
+.hero-tag {
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--teal-pale);
+  margin-bottom: 24px;
+  position: relative;
+}
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 6vw, 86px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  margin-bottom: 24px;
+  position: relative;
+  max-width: 1100px;
+}
+.hero h1 em {
+  color: var(--teal-pale);
+  font-weight: 500;
+}
+.hero p.subtitle {
+  font-size: 16px;
+  max-width: 700px;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 56px;
+  position: relative;
+  line-height: 1.55;
+}
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 60px;
+  max-width: 1000px;
+  position: relative;
+}
+.hero-stat {
+  position: relative;
+}
+.hero-stat .num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 64px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.hero-stat .label {
+  margin-top: 14px;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--teal-pale);
+  font-weight: 500;
+}
+
+/* Nav */
+.nav {
+  background: white;
+  border-bottom: 1px solid var(--line);
+  padding: 0 60px;
+  display: flex;
+  gap: 36px;
+  overflow-x: auto;
+}
+.nav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 18px 0;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.nav a:hover { color: var(--teal-mid); }
+.nav a.active {
+  color: var(--teal-mid);
+  border-bottom-color: var(--teal-mid);
+}
+
+/* Section */
+.section {
+  padding: 90px 60px 30px;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+.section-tag {
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--teal-mid);
+  margin-bottom: 14px;
+  font-weight: 500;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px, 4.5vw, 64px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  margin-bottom: 16px;
+  color: var(--ink);
+}
+.section-title em {
+  color: var(--teal-mid);
+  font-weight: 500;
+}
+.section-desc {
+  font-size: 15px;
+  color: var(--ink-soft);
+  max-width: 680px;
+  margin-bottom: 50px;
+  line-height: 1.65;
+}
+
+/* Cards grid */
+.grid {
+  display: grid;
+  gap: 24px;
+}
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 1100px) {
+  .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 700px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .hero, .section, .nav { padding-left: 24px; padding-right: 24px; }
+  .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 30px; }
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 32px;
+  position: relative;
+  transition: all 0.25s;
+}
+.card:hover {
+  border-color: var(--teal-light);
+  box-shadow: 0 8px 30px rgba(10,58,63,0.06);
+}
+.card-icon {
+  width: 38px;
+  height: 38px;
+  background: rgba(75,163,168,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+  color: var(--teal-mid);
+}
+.card-label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-fade);
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+.card-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+  color: var(--ink);
+}
+.card-num.small { font-size: 38px; }
+.card-sub {
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+.card-sub strong { color: var(--teal-mid); font-weight: 600; }
+
+.card-chart {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 32px;
+}
+.card-chart h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.card-chart .h3-sub {
+  font-size: 12px;
+  color: var(--ink-fade);
+  margin-bottom: 24px;
+  letter-spacing: 0.05em;
+}
+.chart-wrap {
+  position: relative;
+  height: 280px;
+}
+.chart-wrap.tall { height: 380px; }
+.chart-wrap.taller { height: 460px; }
+.chart-wrap.tallest { height: 600px; }
+
+/* Highlight */
+.highlight {
+  background: var(--teal-deep);
+  color: white;
+  padding: 48px;
+  margin: 32px 0;
+  position: relative;
+  overflow: hidden;
+}
+.highlight::before {
+  content: '';
+  position: absolute;
+  right: -50px; top: -50px;
+  width: 250px; height: 250px;
+  background: radial-gradient(circle, rgba(184,221,224,0.1) 0%, transparent 70%);
+}
+.highlight-tag {
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--teal-pale);
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+.highlight h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 14px;
+  letter-spacing: -0.01em;
+  position: relative;
+  max-width: 900px;
+}
+.highlight p {
+  font-size: 15px;
+  color: rgba(255,255,255,0.85);
+  max-width: 800px;
+  line-height: 1.65;
+  position: relative;
+}
+.highlight em { color: var(--teal-pale); font-style: italic; }
+
+/* Insight box */
+.insight {
+  background: white;
+  border-left: 3px solid var(--teal-mid);
+  padding: 24px 28px;
+  margin: 24px 0;
+}
+.insight .insight-tag {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--teal-mid);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.insight p {
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.65;
+}
+.insight p strong { color: var(--ink); }
+
+/* Bar list */
+.bar-list { list-style: none; }
+.bar-list li {
+  margin-bottom: 14px;
+}
+.bar-list .bl-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.bar-list .bl-label {
+  color: var(--ink);
+  font-weight: 500;
+  flex: 1;
+  margin-right: 14px;
+}
+.bar-list .bl-num {
+  color: var(--ink-fade);
+  font-feature-settings: 'tnum';
+  font-weight: 500;
+}
+.bar-list .bl-bar {
+  height: 4px;
+  background: var(--line);
+  position: relative;
+  overflow: hidden;
+}
+.bar-list .bl-fill {
+  position: absolute;
+  left: 0; top: 0;
+  height: 100%;
+  background: var(--teal-mid);
+  transition: width 0.8s ease;
+}
+
+/* Footer */
+.footer {
+  background: var(--teal-deep);
+  color: var(--teal-pale);
+  padding: 50px 60px;
+  margin-top: 100px;
+  text-align: center;
+}
+.footer p {
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.footer .footer-italic {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 18px;
+  text-transform: none;
+  letter-spacing: 0;
+  color: white;
+  margin-bottom: 14px;
+}
+
+/* Pill */
+.pill {
+  display: inline-block;
+  padding: 4px 12px;
+  background: rgba(75,163,168,0.12);
+  color: var(--teal-mid);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  border-radius: 2px;
+  margin-right: 6px;
+}
+.pill.warm { background: rgba(201,127,74,0.12); color: var(--accent-warm); }
+.pill.rose { background: rgba(184,84,112,0.12); color: var(--accent-rose); }
+
+/* Anim */
+.fade-in { opacity: 0; transform: translateY(20px); transition: all 0.8s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* Comparison */
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--line);
+}
+.compare > div {
+  padding: 32px;
+}
+.compare > div:first-child { border-right: 1px solid var(--line); }
+.compare h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--teal-mid);
+  margin-bottom: 4px;
+}
+.compare .sub {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-fade);
+  margin-bottom: 20px;
+}
+
+/* Conclusiones por sede */
+.conc-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  line-height: 1.2;
+  color: var(--teal-deep);
+}
+.conc-text {
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+.conc-text strong {
+  color: var(--teal-mid);
+  font-weight: 600;
+}
+.conc-sede-note {
+  color: var(--teal-mid);
+  font-weight: 500;
+  font-style: italic;
+}
+
+/* Periodo Tabs (2026/1 vs 2026/2) */
+.periodo-tabs-wrap {
+  background: var(--teal-deep);
+  padding: 14px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.periodo-label {
+  color: var(--teal-pale);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-right: 6px;
+}
+.periodo-tabs {
+  display: inline-flex;
+  background: rgba(255,255,255,0.08);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 4px;
+}
+.periodo-tab {
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,0.65);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.02em;
+}
+.periodo-tab:hover { color: white; }
+.periodo-tab.active {
+  background: var(--teal-pale);
+  color: var(--teal-deep);
+}
+@media (max-width: 700px) {
+  .periodo-tabs-wrap { padding: 12px 20px; flex-wrap: wrap; }
+}
+
+/* Visibilidad condicional por periodo */
+.p1-only, .p2-only { }
+body.periodo-P2 .p1-only { display: none !important; }
+body.periodo-P1 .p2-only { display: none !important; }
+
+/* Sede Tabs */
+.sede-tabs-wrap {
+  background: var(--cream);
+  border-bottom: 1px solid var(--line);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+.sede-tabs {
+  max-width: 1500px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+.sede-tab {
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 22px 24px 20px;
+  cursor: pointer;
+  text-align: left;
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: all 0.25s;
+  position: relative;
+  border-right: 1px solid var(--line);
+}
+.sede-tab:last-child { border-right: none; }
+.sede-tab:hover {
+  background: rgba(75,163,168,0.05);
+}
+.sede-tab.active {
+  background: white;
+  border-bottom-color: var(--teal-mid);
+}
+.sede-tab-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--teal-deep);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.sede-tab.active .sede-tab-num { color: var(--teal-mid); }
+.sede-tab-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 6px;
+  letter-spacing: 0.01em;
+}
+.sede-tab-sub {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-fade);
+  font-weight: 500;
+  margin-top: 2px;
+}
+.sede-tab.active .sede-tab-label { color: var(--teal-deep); }
+
+/* Banner contextual de sede */
+.sede-context {
+  background: var(--teal-deep);
+  color: white;
+  padding: 14px 60px;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 500;
+  display: none;
+}
+.sede-context.show { display: block; }
+.sede-context strong {
+  color: var(--teal-pale);
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  .sede-tabs { grid-template-columns: 1fr; }
+  .sede-tab { border-right: none; border-bottom: 1px solid var(--line); padding: 14px 20px; }
+  .sede-tab-num { font-size: 24px; }
+  .sede-context { padding: 12px 24px; font-size: 11px; }
+}
+
+
+.tbl-wrap { overflow-x: auto; background: white; border: 1px solid var(--line); }
+table.tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.tbl th { text-align: right; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-fade); font-weight: 600; padding: 14px 14px; border-bottom: 1px solid var(--line); background: var(--cream); white-space: nowrap; }
+table.tbl th:first-child, table.tbl td:first-child { text-align: left; }
+table.tbl td { text-align: right; padding: 11px 14px; border-bottom: 1px solid var(--line); font-feature-settings: 'tnum'; color: var(--ink-soft); }
+table.tbl td:first-child { color: var(--ink); font-weight: 500; }
+table.tbl tr:last-child td { border-bottom: none; }
+table.tbl tr.total td { font-weight: 700; color: var(--teal-deep); background: var(--cream); }
+.note { font-size: 12px; color: var(--ink-fade); margin-top: 10px; line-height: 1.5; }
+.rec { display: flex; gap: 20px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+.rec:last-child { border-bottom: none; }
+.rec-n { font-family: 'Cormorant Garamond', serif; font-size: 44px; line-height: 1; color: var(--teal-light); min-width: 56px; }
+.rec h4 { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--teal-deep); margin-bottom: 6px; line-height: 1.2; }
+.rec p { font-size: 14px; color: var(--ink-soft); line-height: 1.65; max-width: 860px; }
+.rec p strong { color: var(--teal-mid); }
+.hero-stats .hero-stat .num { font-size: 56px; }
+.theme-list { list-style: none; }
+.mag-only, .doc-only {}
+body.nivel-DOC .mag-only { display: none !important; }
+body.nivel-MAG .doc-only { display: none !important; }
+.seg { margin-bottom: 8px; }
+</style>
+</head>
+
+<body class="nivel-MAG">
+
+<div class="topbar">
+  <div class="logo">
+    <span class="logo-mark">UAI</span>
+    <span>Universidad Adolfo Ibáñez · Continuidad Estudiantil</span>
+  </div>
+  <div class="meta">ODE Postgrado 2026</div>
+</div>
+
+<section class="hero">
+  <h1>Observatorio de Desempeño <em>Estudiantil</em><br>Postgrado 2026</h1>
+  <p class="subtitle mag-only">Sobreduración y proceso de graduación en programas de Magíster. La nómina reúne a <strong style="color:var(--teal-pale)">273 estudiantes</strong> que superaron la duración oficial de su programa; <strong style="color:var(--teal-pale)">37</strong> de ellos respondieron la encuesta ODE (13,6% de la nómina).</p>
+  <p class="subtitle doc-only">Sobreduración y proceso de graduación en programas de Doctorado. La nómina reúne a <strong style="color:var(--teal-pale)">6 estudiantes</strong> de la cohorte 2020; <strong style="color:var(--teal-pale)">3</strong> respondieron la encuesta. Con tan pocos casos el análisis es cualitativo.</p>
+  <div class="hero-stats mag-only">
+    <div class="hero-stat"><div class="num">273</div><div class="label">Estudiantes en sobreduración</div></div>
+    <div class="hero-stat"><div class="num">62%</div><div class="label">Ya egresó del plan lectivo</div></div>
+    <div class="hero-stat"><div class="num">45</div><div class="label">Con 24 meses o más sobre la duración</div></div>
+    <div class="hero-stat"><div class="num">37</div><div class="label">Respuestas a la encuesta</div></div>
+  </div>
+  <div class="hero-stats doc-only">
+    <div class="hero-stat"><div class="num">6</div><div class="label">Estudiantes en sobreduración</div></div>
+    <div class="hero-stat"><div class="num">2020</div><div class="label">Cohorte única</div></div>
+    <div class="hero-stat"><div class="num">75,7</div><div class="label">Meses de permanencia</div></div>
+    <div class="hero-stat"><div class="num">3</div><div class="label">Respuestas a la encuesta</div></div>
+  </div>
+</section>
+
+<div class="periodo-tabs-wrap">
+  <span class="periodo-label">Nivel</span>
+  <div class="periodo-tabs" role="tablist">
+    <button class="periodo-tab active" data-nivel="MAG" role="tab" aria-selected="true">Magíster</button>
+    <button class="periodo-tab" data-nivel="DOC" role="tab" aria-selected="false">Doctorado</button>
+  </div>
+</div>
+
+<nav class="nav" id="nav">
+  <a href="#nomina" class="mag-only active">Nómina de sobreduración</a>
+  <a href="#programas" class="mag-only">Programas</a>
+  <a href="#encuesta" class="mag-only">Quiénes respondieron</a>
+  <a href="#causas" class="mag-only">Causas del retraso</a>
+  <a href="#apoyos" class="mag-only">Anticipación y apoyos</a>
+  <a href="#informacion" class="mag-only">Información y acompañamiento</a>
+  <a href="#abiertas" class="mag-only">Respuestas abiertas</a>
+  <a href="#cruces" class="mag-only">Cruces</a>
+  <a href="#recomendaciones" class="mag-only">Recomendaciones</a>
+  <a href="#doc-nomina" class="doc-only active">Nómina</a>
+  <a href="#doc-encuesta" class="doc-only">Encuesta</a>
+  <a href="#doc-conclusiones" class="doc-only">Lectura y acciones</a>
+  <a href="#metodo">Metodología</a>
+</nav>
+
+<!-- ===================== MAGÍSTER ===================== -->
+<section class="section mag-only" id="nomina">
+  <div class="section-tag">01 · Nómina de sobreduración</div>
+  <h2 class="section-title">Quiénes están en <em>sobreduración</em></h2>
+  <p class="section-desc">Estudiantes de Magíster que superaron la duración oficial de su programa sin obtener el grado. Los meses sobre la duración se calculan como permanencia menos duración oficial, sin descontar el período de gracia.</p>
+
+  <div class="grid grid-4" style="margin-bottom: 24px;">
+    <div class="card"><div class="card-label">Estudiantes</div><div class="card-num">273</div><div class="card-sub">en <strong>38 programas</strong> de Magíster</div></div>
+    <div class="card"><div class="card-label">Realizando AFG / Tesis</div><div class="card-num">169</div><div class="card-sub"><strong>62%</strong> ya egresó del plan lectivo</div></div>
+    <div class="card"><div class="card-label">Estudiantes regulares</div><div class="card-num">104</div><div class="card-sub"><strong>38%</strong> aún en el plan lectivo</div></div>
+    <div class="card"><div class="card-label">24 meses o más sobre la duración</div><div class="card-num">45</div><div class="card-sub"><strong>16,5%</strong> de la nómina · <strong>18</strong> con 36 o más</div></div>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card-chart">
+      <h3>Cohorte y estado académico</h3>
+      <div class="h3-sub">ESTUDIANTES EN SOBREDURACIÓN · MAGÍSTER</div>
+      <div class="chart-wrap tall"><canvas id="ch-cohorte"></canvas></div>
+    </div>
+    <div class="card-chart">
+      <h3>Meses sobre la duración oficial</h3>
+      <div class="h3-sub">DISTRIBUCIÓN DE LA NÓMINA</div>
+      <div class="chart-wrap tall"><canvas id="ch-bins"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card-chart" style="margin-top: 24px;">
+    <h3>Mediana de meses sobre la duración, por cohorte</h3>
+    <div class="h3-sub">A MAYOR ANTIGÜEDAD, MAYOR TIEMPO SOBRE LA DURACIÓN</div>
+    <div class="chart-wrap"><canvas id="ch-med-cohorte"></canvas></div>
+  </div>
+
+  <div class="insight">
+    <div class="insight-tag">Hallazgo clave</div>
+    <p><strong>Dos perfiles de sobreduración.</strong> El 79% de la nómina (216 estudiantes) es de las cohortes 2023 y 2024, con poco más de un año sobre la duración. Los 56 estudiantes de las cohortes 2020 a 2022 son otra realidad: 43 de ellos (77%) llevan dos años o más. Las acciones deberían ser distintas: prevenir en el primer grupo, definir una salida individual en el segundo.</p>
+  </div>
+  <div class="insight">
+    <div class="insight-tag">Etapa final</div>
+    <p><strong>Seis de cada diez ya terminaron las asignaturas.</strong> El retraso se concentra después del plan lectivo, en la tesis o el proyecto final. La mitad de la nómina (51%) lleva menos de 12 meses sobre la duración; el promedio (16,5 meses) está por sobre la mediana (11,7) por unos pocos casos muy prolongados.</p>
+  </div>
+</section>
+
+<section class="section mag-only" id="programas">
+  <div class="section-tag">02 · Programas</div>
+  <h2 class="section-title">Dónde se <em>concentra</em></h2>
+  <p class="section-desc">Tres programas reúnen 122 estudiantes (45% de la nómina) y ocho programas con 10 o más casos reúnen el 70%. La nómina no incluye el total de estudiantes por programa, por lo que se comparan casos y tiempo sobre la duración, no tasas.</p>
+
+  <div class="grid grid-2">
+    <div class="card-chart">
+      <h3>Estudiantes por programa</h3>
+      <div class="h3-sub">PROGRAMAS CON 5 O MÁS CASOS · AFG/TESIS Y REGULAR</div>
+      <div class="chart-wrap tallest"><canvas id="ch-prog"></canvas></div>
+    </div>
+    <div class="card-chart">
+      <h3>Mediana de meses sobre la duración</h3>
+      <div class="h3-sub">PROGRAMAS CON 5 O MÁS CASOS</div>
+      <div class="chart-wrap tallest"><canvas id="ch-prog-med"></canvas></div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <div class="insight-tag">Dos lógicas distintas</div>
+    <p><strong>Programas con proyecto final grupal y programas con tesis individual.</strong> Data Science concentra 51 casos y 15 de ellos con 24 meses o más. Historia y Filosofía Política y Ética son pequeños, pero con casos muy antiguos (medianas de 26,4 y 24,4 meses). En Economía y Políticas Públicas, Litigación, Comunicaciones, Psicología Clínica y Chief Data Officer predominan estudiantes que siguen en el plan lectivo.</p>
+  </div>
+
+  <div class="card-chart" style="margin-top: 24px;">
+    <h3>Listado completo de programas</h3>
+    <div class="h3-sub">38 PROGRAMAS · ORDENADOS POR NÚMERO DE CASOS</div>
+    <div class="tbl-wrap"><table class="tbl" id="tbl-prog"></table></div>
+    <p class="note">Fuente: nómina de sobreduración. Duración oficial y permanencia en meses. AFG/Tesis: estudiantes que egresaron del plan lectivo y realizan su actividad final. ≥24 m: estudiantes con 24 meses o más sobre la duración oficial.</p>
+  </div>
+</section>
+
+<section class="section mag-only" id="encuesta">
+  <div class="section-tag">03 · Encuesta ODE Magíster</div>
+  <h2 class="section-title">Quiénes <em>respondieron</em></h2>
+  <p class="section-desc">Respondieron 37 estudiantes de 16 programas (13,6% de la nómina); 34 pudieron vincularse por correo con la nómina (12,5%). La participación fue voluntaria: los resultados describen a quienes respondieron.</p>
+
+  <div class="grid grid-4" style="margin-bottom: 24px;">
+    <div class="card"><div class="card-label">Respuestas</div><div class="card-num">37</div><div class="card-sub"><strong>13,6%</strong> de la nómina</div></div>
+    <div class="card"><div class="card-label">Tasa en AFG / Tesis</div><div class="card-num">16,0%</div><div class="card-sub">27 de 169 vinculados</div></div>
+    <div class="card"><div class="card-label">Tasa en estado Regular</div><div class="card-num">6,7%</div><div class="card-sub">7 de 104 vinculados</div></div>
+    <div class="card"><div class="card-label">Edad promedio</div><div class="card-num">41,8</div><div class="card-sub"><strong>31</strong> hombres y <strong>6</strong> mujeres</div></div>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card-chart">
+      <h3>Tasa de respuesta por cohorte</h3>
+      <div class="h3-sub">% DE LA NÓMINA CON RESPUESTA VINCULADA</div>
+      <div class="chart-wrap"><canvas id="ch-tasa-cohorte"></canvas></div>
+    </div>
+    <div class="card-chart">
+      <h3>Tasa de respuesta por estado</h3>
+      <div class="h3-sub">AFG/TESIS VS. REGULAR</div>
+      <div class="chart-wrap"><canvas id="ch-tasa-estado"></canvas></div>
+    </div>
+  </div>
+  <div class="insight">
+    <div class="insight-tag">Cómo leer la encuesta</div>
+    <p><strong>La encuesta habla sobre todo de la fase de tesis.</strong> Los estudiantes en AFG/Tesis respondieron más del doble que los regulares, y la cohorte 2021 respondió mucho más que las demás. Ninguno de los cinco estudiantes de la cohorte 2020 respondió. Con 37 respuestas, cada una pesa 2,7 puntos porcentuales: las diferencias entre grupos pequeños son señales, no resultados estables.</p>
+  </div>
+</section>
+
+<section class="section mag-only" id="causas">
+  <div class="section-tag">04 · Causas del retraso</div>
+  <h2 class="section-title">Por qué se <em>retrasaron</em></h2>
+  <p class="section-desc">Atribución del retraso, motivo principal, factores evaluados de 1 a 5 y etapa en que comenzó. Base: 37 respuestas.</p>
+
+  <div class="grid grid-2">
+    <div class="card-chart">
+      <h3>Motivo principal del retraso</h3>
+      <div class="h3-sub">SELECCIÓN ÚNICA, "OTRO" RECODIFICADO · N = 37</div>
+      <div class="chart-wrap tall"><canvas id="ch-razon"></canvas></div>
+    </div>
+    <div class="card-chart">
+      <h3>A qué atribuyen el retraso</h3>
+      <div class="h3-sub">PERSONAL VS. INSTITUCIONAL</div>
+      <div class="chart-wrap tall"><canvas id="ch-atrib"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card-chart" style="margin-top: 24px;">
+    <h3>Factores del retraso</h3>
+    <div class="h3-sub">% DE PERSONAS QUE LO CALIFICAN CON 4 O 5 (ESCALA 1 A 5)</div>
+    <div class="chart-wrap tall"><canvas id="ch-factores"></canvas></div>
+  </div>
+
+  <div class="card-chart" style="margin-top: 24px;">
+    <h3>Etapa en que comenzó el retraso</h3>
+    <div class="h3-sub">PREGUNTA 19 · N = 37</div>
+    <div class="chart-wrap"><canvas id="ch-etapa"></canvas></div>
+  </div>
+
+  <div class="highlight">
+    <div class="highlight-tag">Lectura cruzada · Causas</div>
+    <h3>El retraso empieza al terminar las asignaturas, no <em>dentro</em> de ellas</h3>
+    <p>33 de 37 personas (89%) sitúan el inicio del retraso al terminar las asignaturas o durante la tesis o el proyecto final. Los motivos laborales y los del trabajo de titulación empatan como motivo principal (32% y 32%); la exigencia laboral es el factor más relevante (promedio 3,16; 49% con 4 o 5), seguido de las dificultades con la tesis (35%). Casi nadie atribuye el retraso a dificultades académicas en las asignaturas. 16 personas (43%) reconocen que lo institucional pesó al menos tanto como lo personal.</p>
+  </div>
+</section>
+
+<section class="section mag-only" id="apoyos">
+  <div class="section-tag">05 · Anticipación y apoyos</div>
+  <h2 class="section-title">Lo que se <em>veía venir</em></h2>
+  <p class="section-desc">Más de la mitad advirtió el riesgo antes de exceder el plazo, y la mayoría de ellos no pidió apoyo.</p>
+
+  <div class="grid grid-3" style="margin-bottom: 24px;">
+    <div class="card"><div class="card-label">Advirtió el riesgo antes</div><div class="card-num">59,5%</div><div class="card-sub"><strong>22</strong> de 37 personas</div></div>
+    <div class="card"><div class="card-label">Lo advirtió y no pidió apoyo</div><div class="card-num">13</div><div class="card-sub">de <strong>22</strong> que lo advirtieron · ventana de prevención</div></div>
+    <div class="card"><div class="card-label">Reuniones periódicas de seguimiento</div><div class="card-num">62,2%</div><div class="card-sub">es el apoyo que más facilitaría la graduación</div></div>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card-chart">
+      <h3>Apoyos que habrían sido importantes</h3>
+      <div class="h3-sub">RESPUESTA MÚLTIPLE · PREGUNTA 22</div>
+      <div class="chart-wrap tall"><canvas id="ch-apoyo-imp"></canvas></div>
+    </div>
+    <div class="card-chart">
+      <h3>Apoyos que facilitarían la graduación</h3>
+      <div class="h3-sub">SELECCIÓN MÚLTIPLE · PREGUNTA 38</div>
+      <div class="chart-wrap tall"><canvas id="ch-apoyo-fac"></canvas></div>
+    </div>
+  </div>
+  <div class="grid grid-2" style="margin-top: 24px;">
+    <div class="card-chart">
+      <h3>¿Advirtió el riesgo de retrasarse?</h3>
+      <div class="h3-sub">ANTES DE EXCEDER EL PLAZO</div>
+      <div class="chart-wrap"><canvas id="ch-riesgo"></canvas></div>
+    </div>
+    <div class="card-chart">
+      <h3>Probabilidad de término a tiempo con apoyos</h3>
+      <div class="h3-sub">SI HUBIERA CONTADO CON LOS APOYOS MENCIONADOS</div>
+      <div class="chart-wrap"><canvas id="ch-prob"></canvas></div>
+    </div>
+  </div>
+  <div class="insight">
+    <div class="insight-tag">Ventana de prevención</div>
+    <p><strong>El retraso era visible antes de ocurrir, pero depende de que el estudiante pida ayuda.</strong> Sólo 13 de las 22 personas que advirtieron el riesgo no solicitó apoyo. Un seguimiento iniciado por la institución, y no por el estudiante, es la medida más pedida.</p>
+  </div>
+</section>
+
+<section class="section mag-only" id="informacion">
+  <div class="section-tag">06 · Información y acompañamiento</div>
+  <h2 class="section-title">Claridad sobre el <em>proceso</em></h2>
+  <p class="section-desc">Información sobre plazos, conocimiento del reglamento, oportunidad de los avisos y evaluación de quienes acompañan. El índice de claridad suma cuatro respuestas positivas (0 a 4).</p>
+
+  <div class="grid grid-4" style="margin-bottom: 24px;">
+    <div class="card"><div class="card-label">Índice de claridad (promedio)</div><div class="card-num">2,41</div><div class="card-sub">sobre 4 puntos</div></div>
+    <div class="card"><div class="card-label">Claridad alta (3 o 4)</div><div class="card-num">54%</div><div class="card-sub">de las personas</div></div>
+    <div class="card"><div class="card-label">Claridad baja (0 o 1)</div><div class="card-num">38%</div><div class="card-sub"><strong>14</strong> personas</div></div>
+    <div class="card"><div class="card-label">Información oportuna rara vez o nunca</div><div class="card-num">35%</div><div class="card-sub">al acercarse los hitos</div></div>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card-chart">
+      <h3>Componentes del índice de claridad</h3>
+      <div class="h3-sub">% CON RESPUESTA POSITIVA</div>
+      <div class="chart-wrap"><canvas id="ch-citems"></canvas></div>
+    </div>
+    <div class="card-chart">
+      <h3>Distribución del índice</h3>
+      <div class="h3-sub">PUNTAJE DE 0 A 4</div>
+      <div class="chart-wrap"><canvas id="ch-claridad"></canvas></div>
+    </div>
+  </div>
+  <div class="grid grid-2" style="margin-top: 24px;">
+    <div class="card-chart">
+      <h3>¿Recibió información oportuna?</h3>
+      <div class="h3-sub">CUANDO SE ACERCABAN HITOS</div>
+      <div class="chart-wrap"><canvas id="ch-oport"></canvas></div>
+    </div>
+    <div class="card-chart">
+      <h3>¿Sabía a quién acudir?</h3>
+      <div class="h3-sub">ANTE DUDAS SOBRE EL PROCESO</div>
+      <div class="chart-wrap"><canvas id="ch-aquien"></canvas></div>
+    </div>
+  </div>
+  <div class="card-chart" style="margin-top: 24px;">
+    <h3>Evaluación de quienes acompañan el proceso</h3>
+    <div class="h3-sub">PREGUNTAS 32 A 34 · ESCALA DE 1 (MUY MALO) A 5 (MUY BUENO)</div>
+    <div class="chart-wrap"><canvas id="ch-actores"></canvas></div>
+    <p class="note">Profesor guía: promedio 3,80; coordinación administrativa: 3,49; dirección del programa: 3,41. Dos personas marcaron "no aplica" para el profesor guía.</p>
+  </div>
+</section>
+
+<section class="section mag-only" id="abiertas">
+  <div class="section-tag">07 · Respuestas abiertas</div>
+  <h2 class="section-title">Lo que <em>dicen</em> con sus palabras</h2>
+  <p class="section-desc">Codificación manual de las preguntas abiertas. Una respuesta cuenta en un tema si lo menciona en cualquiera de ellas. Base: 37 respuestas.</p>
+
+  <div class="grid grid-2">
+    <div class="card-chart">
+      <h3>Temas en las respuestas abiertas</h3>
+      <div class="h3-sub">PERSONAS QUE MENCIONAN EL TEMA</div>
+      <div class="chart-wrap tall"><canvas id="ch-temas"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-label">Trabajo en equipo en proyectos grupales</div>
+      <div class="card-num">8</div>
+      <div class="card-sub"><strong>22%</strong> describe problemas de trabajo en equipo en el proyecto final o capstone. Todas vienen de Inteligencia Artificial (4), Chief Data Officer (2) y Data Science (2): la mitad de quienes respondieron desde esos programas.</div>
+      <div style="height: 24px;"></div>
+      <div class="card-label">Información, plazos y respuesta oportuna</div>
+      <div class="card-num">17</div>
+      <div class="card-sub"><strong>46%</strong> pide información más clara, fechas calendarizadas o respuesta más rápida de la institución.</div>
+    </div>
+  </div>
+  <div class="insight">
+    <div class="insight-tag">Cierre administrativo</div>
+    <p><strong>9 personas dependen de una acción de la universidad.</strong> Seis declaran haber terminado o tener su defensa aprobada y esperan el diploma, la ceremonia o respuesta; tres esperan una fecha de defensa o respuesta de un comité. Conviene revisar caso a caso si la nómina está desactualizada o si hay demoras de cierre.</p>
+  </div>
+</section>
+
+<section class="section mag-only" id="cruces">
+  <div class="section-tag">08 · Cruces con la nómina</div>
+  <h2 class="section-title">Encuesta y nómina <em>juntas</em></h2>
+  <p class="section-desc">34 respuestas vinculadas por correo permiten cruzar lo declarado con la situación registrada. Son descripciones: ningún grupo es lo bastante grande para pruebas estadísticas.</p>
+
+  <div class="grid grid-2">
+    <div class="card-chart">
+      <h3>Etapa de inicio y meses sobre la duración</h3>
+      <div class="h3-sub">MEDIANA POR ETAPA EN QUE COMENZÓ EL RETRASO</div>
+      <div class="chart-wrap tall"><canvas id="ch-x-etapa"></canvas></div>
+    </div>
+    <div class="card-chart">
+      <h3>Motivo principal según estado académico</h3>
+      <div class="h3-sub">AFG/TESIS VS. REGULAR · RESPUESTAS VINCULADAS</div>
+      <div class="chart-wrap tall"><canvas id="ch-x-razon"></canvas></div>
+    </div>
+  </div>
+  <div class="insight">
+    <div class="insight-tag">Arranque del trabajo final</div>
+    <p><strong>Quienes sitúan el inicio del retraso al comenzar la tesis llevan más tiempo sobre la duración</strong> (mediana de 32,9 meses, frente a entre 9,7 y 14,8 en las demás etapas). Los 12 motivos asociados al trabajo de titulación vienen todos de estudiantes en AFG/Tesis.</p>
+  </div>
+  <div class="card-chart" style="margin-top: 24px;">
+    <h3>Claridad del proceso según la atribución del retraso</h3>
+    <div class="h3-sub">ÍNDICE PROMEDIO (0 A 4)</div>
+    <div class="chart-wrap"><canvas id="ch-x-claridad"></canvas></div>
+    <p class="note">A menor claridad sobre el proceso, mayor peso se asigna a la institución. Con tan pocas respuestas es una señal, no una prueba.</p>
+  </div>
+</section>
+
+<section class="section mag-only" id="recomendaciones">
+  <div class="section-tag">09 · Recomendaciones</div>
+  <h2 class="section-title">Líneas de <em>acción</em></h2>
+  <p class="section-desc">Derivadas de los resultados; se detallan y fundamentan en el informe Word.</p>
+  <div class="card" style="padding: 12px 36px;">
+    <div class="rec"><div class="rec-n">01</div><div><h4>Revisión caso a caso de la nómina de AFG/Tesis y cierre de trámites</h4><p>Nueve respuestas declaran haber terminado o esperar una acción de la universidad. Revisar programa por programa a los <strong>169</strong> estudiantes en AFG/Tesis y actualizar el estado en la base. Es la medida de efecto más rápido.</p></div></div>
+    <div class="rec"><div class="rec-n">02</div><div><h4>Hito formal de inicio del trabajo de titulación antes de terminar las asignaturas</h4><p>El retraso comienza al terminar las asignaturas y al iniciar la tesis. Definir tema, profesor guía y cronograma al menos un trimestre antes del término del plan lectivo.</p></div></div>
+    <div class="rec"><div class="rec-n">03</div><div><h4>Alerta temprana y seguimiento periódico iniciado por la institución</h4><p>Las reuniones periódicas son el apoyo más elegido (<strong>62,2%</strong>) y la mayoría de quienes advirtieron el riesgo no pidió apoyo. Seguimiento programado desde el término de las asignaturas y alerta al acercarse a la duración oficial.</p></div></div>
+    <div class="rec"><div class="rec-n">04</div><div><h4>Revisar el modelo de proyectos grupales en IA, Data Science y Chief Data Officer</h4><p>La mitad de quienes respondieron desde estos programas describe problemas de equipo. Reglas de continuidad cuando un integrante se retira, seguimiento de equipos y posibilidad de proyecto individual.</p></div></div>
+    <div class="rec"><div class="rec-n">05</div><div><h4>Ordenar la información sobre plazos e hitos</h4><p><strong>38%</strong> tiene baja claridad sobre el proceso y <strong>35%</strong> recibió información oportuna rara vez o nunca. Calendario de hitos por programa, avisos antes de cada hito, punto de contacto identificado e inducción al comenzar el último semestre.</p></div></div>
+    <div class="rec"><div class="rec-n">06</div><div><h4>Fortalecer y transparentar el rol del profesor guía</h4><p>Es el apoyo más mencionado como importante y el actor mejor evaluado. Cronograma acordado, reuniones de revisión a intervalos definidos y, en Doctorado, continuidad de guías cuando el claustro cambia.</p></div></div>
+    <div class="rec"><div class="rec-n">07</div><div><h4>Plan individual para los casos de sobreduración prolongada</h4><p>Los <strong>45</strong> estudiantes con 24 meses o más, concentrados en Data Science, Historia y Filosofía Política y Ética, requieren plan con plazos, comité de seguimiento y, si corresponde, fecha límite.</p></div></div>
+    <div class="rec"><div class="rec-n">08</div><div><h4>Flexibilidad para quienes trabajan y apoyo en situaciones personales</h4><p>La exigencia laboral es el factor más relevante. Ordenar los mecanismos de suspensión, reincorporación y extensión, y coordinar con bienestar el apoyo en salud mental (mencionado por seis personas).</p></div></div>
+    <div class="rec"><div class="rec-n">09</div><div><h4>Financiamiento y continuidad en Doctorado</h4><p>Las tres respuestas señalan el apoyo económico como facilitador. Evaluar una ayuda de término de tesis que cubra costos de investigación y revisar uno a uno los seis casos.</p></div></div>
+    <div class="rec"><div class="rec-n">10</div><div><h4>Mejorar datos y medición para la próxima versión</h4><p>Incluir total de estudiantes por programa y cohorte (para calcular tasas), fecha de egreso del plan lectivo e hito pendiente, y reforzar la respuesta de estudiantes en estado Regular.</p></div></div>
+  </div>
+</section>
+
+<!-- ===================== DOCTORADO ===================== -->
+<section class="section doc-only" id="doc-nomina">
+  <div class="section-tag">01 · Nómina de sobreduración · Doctorado</div>
+  <h2 class="section-title">Seis estudiantes, una <em>generación</em></h2>
+  <p class="section-desc">Cuatro del Doctorado en Administración de Empresas (Ph.D. in Management) y dos del Doctorado en Finanzas. Todos ingresaron el 2020; cinco figuran como regulares y uno realiza su tesis.</p>
+  <div class="grid grid-4" style="margin-bottom: 24px;">
+    <div class="card"><div class="card-label">Estudiantes</div><div class="card-num">6</div><div class="card-sub">en <strong>2 programas</strong></div></div>
+    <div class="card"><div class="card-label">Permanencia</div><div class="card-num">75,7</div><div class="card-sub">meses, frente a <strong>48</strong> de duración oficial</div></div>
+    <div class="card"><div class="card-label">Meses sobre la duración</div><div class="card-num small">27,0 a 27,7</div><div class="card-sub">cerca de <strong>cuatro semestres y medio</strong></div></div>
+    <div class="card"><div class="card-label">Estado</div><div class="card-num">5 + 1</div><div class="card-sub"><strong>5 regulares</strong> y <strong>1</strong> en tesis</div></div>
+  </div>
+  <div class="card-chart">
+    <h3>Programas de Doctorado en la nómina</h3>
+    <div class="h3-sub">DURACIÓN OFICIAL, PERMANENCIA Y MESES SOBRE LA DURACIÓN</div>
+    <div class="tbl-wrap"><table class="tbl" id="tbl-doc"></table></div>
+    <p class="note">Fuente: nómina de sobreduración, hoja Doctorado. La base informa una columna de sobreduración en semestres con un criterio no documentado; aquí se usa permanencia menos duración oficial.</p>
+  </div>
+  <div class="insight">
+    <div class="insight-tag">Hallazgo clave</div>
+    <p><strong>La sobreduración en Doctorado es, por ahora, un fenómeno de una sola generación.</strong> No hay estudiantes de cohortes posteriores en la nómina, lo que puede reflejar que aún no cumplen el plazo.</p>
+  </div>
+</section>
+
+<section class="section doc-only" id="doc-encuesta">
+  <div class="section-tag">02 · Encuesta ODE Doctorado</div>
+  <h2 class="section-title">Tres <em>voces</em></h2>
+  <p class="section-desc">Respondieron 3 de los 6 estudiantes. Con tres respuestas no se calculan porcentajes ni se comparan grupos, y se omiten datos de perfil que permitirían identificar a las personas.</p>
+  <div class="card-chart">
+    <h3>Factores del retraso: promedio de las tres respuestas</h3>
+    <div class="h3-sub">ESCALA 1 (NADA) A 5 (MUCHO) · N = 3</div>
+    <div class="chart-wrap tall"><canvas id="ch-doc-fac"></canvas></div>
+  </div>
+  <div class="grid grid-2" style="margin-top: 24px;">
+    <div class="card"><div class="card-label">Causas que mencionan</div><h3 class="conc-title">Financiamiento y continuidad de profesores guía</h3><p class="conc-text">Efectos de la pandemia en el ingreso y el examen de calificación, cambio de tema por cambio de profesor guía, <strong>falta de financiamiento</strong> para gastos de investigación, <strong>reducción del claustro</strong> y término de la beca, que obligó a trabajar.</p></div>
+    <div class="card"><div class="card-label">Información y evaluación</div><h3 class="conc-title">Información oportuna insuficiente y coordinación dispar</h3><p class="conc-text">Ninguna recibió <strong>siempre</strong> información oportuna sobre hitos. La coordinación administrativa recibe evaluaciones muy dispares (muy buena, mala y muy mala); se mencionan cambios repetidos de coordinación y de dirección.</p></div>
+    <div class="card"><div class="card-label">Apoyos</div><h3 class="conc-title">El apoyo económico, en las tres</h3><p class="conc-text">Las tres incluyen el <strong>apoyo económico</strong> entre lo que facilitaría su graduación y dos incluyen reuniones periódicas de seguimiento. Una señala que las ayudas existentes cubren gastos de vida, pero no los costos necesarios para concluir la tesis.</p></div>
+    <div class="card"><div class="card-label">Cierre</div><h3 class="conc-title">Las tres quieren terminar</h3><p class="conc-text">Una estima graduarse dentro de seis meses y dos entre seis y doce. Condiciones: <strong>concluir la recolección de datos</strong>, contar con el apoyo del profesor guía y que este permanezca en la universidad.</p></div>
+  </div>
+</section>
+
+<section class="section doc-only" id="doc-conclusiones">
+  <div class="section-tag">03 · Lectura y acciones</div>
+  <h2 class="section-title">Un caso <em>aparte</em></h2>
+  <div class="highlight">
+    <div class="highlight-tag">Reflexión final · Doctorado</div>
+    <h3>Seis estudiantes, más de cuatro años sobre el plazo: se aborda <em>caso a caso</em></h3>
+    <p>Las tres respuestas coinciden con la nómina: una sola cohorte, con casi cuatro años y medio de permanencia sobre la duración oficial y un problema específico de <em>financiamiento</em> y de <em>continuidad de profesores guía</em> en la fase de tesis. Se propone revisar cada caso con un plan de acción y seguimiento definido con un profesor del claustro, evaluar una beca de apoyo durante la tesis y organizar seminarios donde los estudiantes presenten sus proyectos y conozcan a los profesores.</p>
+  </div>
+</section>
+
+<!-- ===================== METODOLOGÍA ===================== -->
+<section class="section" id="metodo">
+  <div class="section-tag">Metodología y límites</div>
+  <h2 class="section-title">Cómo leer <em>estos datos</em></h2>
+  <div class="grid grid-2">
+    <div class="card"><div class="card-label">Fuentes</div><p class="conc-text">Nómina de estudiantes de postgrado en sobreduración (273 de Magíster y 6 de Doctorado), encuesta ODE Magíster (37 respuestas) y encuesta ODE Doctorado (3). La vinculación entre encuesta y nómina se hizo por correo institucional: 34 de 37 respuestas de Magíster y las 3 de Doctorado.</p></div>
+    <div class="card"><div class="card-label">Indicadores</div><p class="conc-text">Meses sobre la duración = permanencia menos duración oficial, sin descontar el período de gracia. Sobreduración prolongada: 24 meses o más. Índice de claridad: suma de cuatro respuestas positivas (informado, conoce el reglamento, información oportuna, sabe a quién acudir).</p></div>
+    <div class="card"><div class="card-label">Limitaciones</div><p class="conc-text">Participación voluntaria, sin muestra aleatoria; la etapa de AFG/Tesis está sobrerrepresentada (16,0% de respuesta frente a 6,7% en regulares). La nómina no incluye el total de estudiantes por programa, por lo que no se calculan tasas de sobreduración.</p></div>
+    <div class="card"><div class="card-label">Calidad de los datos</div><p class="conc-text">La hoja de Magíster traía 23 filas vacías (de 296, quedan 273). Una persona respondió dos veces (34 respuestas vinculadas, 33 estudiantes distintos). A una fila con un correo en la columna de programa se le asignó Chief Data Officer, por su duración oficial y por coincidir con una respuesta de la encuesta; conviene verificarlo en origen.</p></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p class="footer-italic">Observatorio de Desempeño Estudiantil · Postgrado 2026</p>
+  <p>Universidad Adolfo Ibáñez · Continuidad Estudiantil · Análisis de la nómina de sobreduración y de las encuestas ODE de Magíster y Doctorado</p>
+</footer>
+
+<script>
+const DB = {"cohorte": {"labels": ["2020", "2021", "2022", "2023", "2024", "2025"], "afg": [4, 17, 21, 61, 66, 0], "reg": [1, 4, 9, 32, 57, 1], "mediana": [46.2, 38.6, 26.4, 15.8, 10.7, 10.7], "cron": [5, 20, 18, 2, 0, 0], "resp": [0, 7, 1, 11, 15, 0], "univ": [5, 21, 30, 93, 123, 1], "tasa": [0.0, 33.3, 3.3, 11.8, 12.2, 0.0]}, "bins": {"labels": ["Menos de 12 meses", "12 a 23 meses", "24 a 35 meses", "36 meses o más"], "values": [140, 88, 27, 18]}, "prog": [{"n": "Data Science", "casos": 51, "pct": 18.7, "dur": 23.0, "perm": 42.3, "med": 15.8, "afg": 41, "pafg": 80.0, "cron": 15}, {"n": "Inteligencia Artificial", "casos": 48, "pct": 17.6, "dur": 19.0, "perm": 30.9, "med": 10.7, "afg": 41, "pafg": 85.0, "cron": 1}, {"n": "Chief Data Officer", "casos": 23, "pct": 8.4, "dur": 20.0, "perm": 31.9, "med": 9.7, "afg": 5, "pafg": 22.0, "cron": 1}, {"n": "Historia", "casos": 17, "pct": 6.2, "dur": 24.0, "perm": 50.7, "med": 26.4, "afg": 17, "pafg": 100.0, "cron": 9}, {"n": "Energías Renovables No Convencionales", "casos": 16, "pct": 5.9, "dur": 18.0, "perm": 31.2, "med": 11.7, "afg": 15, "pafg": 94.0, "cron": 0}, {"n": "Economía y Políticas Públicas", "casos": 14, "pct": 5.1, "dur": 18.0, "perm": 28.8, "med": 10.9, "afg": 0, "pafg": 0.0, "cron": 0}, {"n": "Ciberseguridad", "casos": 12, "pct": 4.4, "dur": 18.0, "perm": 36.4, "med": 14.6, "afg": 10, "pafg": 83.0, "cron": 2}, {"n": "Filosofía Política y Ética", "casos": 10, "pct": 3.7, "dur": 24.0, "perm": 49.4, "med": 24.4, "afg": 9, "pafg": 90.0, "cron": 5}, {"n": "Evaluación y Gestión de Proyectos", "casos": 7, "pct": 2.6, "dur": 30.0, "perm": 53.2, "med": 21.8, "afg": 5, "pafg": 71.0, "cron": 2}, {"n": "Historia del Arte", "casos": 7, "pct": 2.6, "dur": 24.0, "perm": 43.3, "med": 14.8, "afg": 7, "pafg": 100.0, "cron": 2}, {"n": "Litigación y Fiscalización Tributaria", "casos": 6, "pct": 2.2, "dur": 21.0, "perm": 38.2, "med": 17.2, "afg": 0, "pafg": 0.0, "cron": 0}, {"n": "Comunicaciones (Diseño Estratégico)", "casos": 6, "pct": 2.2, "dur": 18.0, "perm": 29.0, "med": 9.8, "afg": 0, "pafg": 0.0, "cron": 0}, {"n": "Psicología Clínica", "casos": 6, "pct": 2.2, "dur": 18.0, "perm": 27.6, "med": 9.6, "afg": 1, "pafg": 17.0, "cron": 0}, {"n": "Ciencias de la Ingeniería", "casos": 5, "pct": 1.8, "dur": 24.0, "perm": 39.6, "med": 10.8, "afg": 5, "pafg": 100.0, "cron": 1}, {"n": "Gestión y Emprendimiento Tecnológico", "casos": 4, "pct": 1.5, "dur": 16.0, "perm": 33.6, "med": 17.5, "afg": 0, "pafg": 0.0, "cron": 0}, {"n": "Ciencias del Diseño", "casos": 3, "pct": 1.1, "dur": 22.0, "perm": 44.4, "med": 17.8, "afg": 0, "pafg": 0.0, "cron": 1}, {"n": "Regulación", "casos": 3, "pct": 1.1, "dur": 24.0, "perm": 44.9, "med": 21.5, "afg": 0, "pafg": 0.0, "cron": 1}, {"n": "Finanzas y Gestión Financiera", "casos": 3, "pct": 1.1, "dur": 12.16666667, "perm": 27.8, "med": 15.6, "afg": 2, "pafg": 67.0, "cron": 0}, {"n": "Psicología de las Organizaciones", "casos": 3, "pct": 1.1, "dur": 12.0, "perm": 27.6, "med": 15.6, "afg": 0, "pafg": 0.0, "cron": 0}, {"n": "Ingeniería Industrial", "casos": 3, "pct": 1.1, "dur": 20.33333333, "perm": 35.4, "med": 18.0, "afg": 1, "pafg": 33.0, "cron": 0}, {"n": "Marketing Management (Master)", "casos": 3, "pct": 1.1, "dur": 18.0, "perm": 27.5, "med": 9.5, "afg": 2, "pafg": 67.0, "cron": 0}, {"n": "Dirección y Gestión Tributaria", "casos": 2, "pct": 0.7, "dur": 22.0, "perm": 56.0, "med": 34.0, "afg": 0, "pafg": 0.0, "cron": 2}, {"n": "Psicología Positiva Aplicada", "casos": 2, "pct": 0.7, "dur": 24.0, "perm": 43.4, "med": 19.4, "afg": 0, "pafg": 0.0, "cron": 1}, {"n": "Dirección Financiera", "casos": 2, "pct": 0.7, "dur": 18.0, "perm": 35.6, "med": 17.6, "afg": 0, "pafg": 0.0, "cron": 0}, {"n": "Artes Liberales", "casos": 2, "pct": 0.7, "dur": 24.0, "perm": 38.8, "med": 14.8, "afg": 1, "pafg": 50.0, "cron": 0}, {"n": "MBA Ejecutivo", "casos": 2, "pct": 0.7, "dur": 19.9, "perm": 32.6, "med": 12.6, "afg": 0, "pafg": 0.0, "cron": 0}, {"n": "Dirección de Personas y Organizaciones", "casos": 2, "pct": 0.7, "dur": 18.0, "perm": 26.6, "med": 8.6, "afg": 0, "pafg": 0.0, "cron": 0}, {"n": "Derecho Laboral y Seguridad Social", "casos": 1, "pct": 0.4, "dur": 21.0, "perm": 50.1, "med": 29.1, "afg": 1, "pafg": 100.0, "cron": 1}, {"n": "Administración y Estrategia", "casos": 1, "pct": 0.4, "dur": 12.13333333, "perm": 39.6, "med": 27.5, "afg": 1, "pafg": 100.0, "cron": 1}, {"n": "Innovación", "casos": 1, "pct": 0.4, "dur": 18.2, "perm": 37.9, "med": 19.7, "afg": 0, "pafg": 0.0, "cron": 0}, {"n": "Derecho de los Negocios", "casos": 1, "pct": 0.4, "dur": 21.0, "perm": 39.8, "med": 18.8, "afg": 0, "pafg": 0.0, "cron": 0}, {"n": "Marketing", "casos": 1, "pct": 0.4, "dur": 12.0, "perm": 27.8, "med": 15.8, "afg": 1, "pafg": 100.0, "cron": 0}, {"n": "Business Analytics (Master)", "casos": 1, "pct": 0.4, "dur": 24.0, "perm": 39.6, "med": 15.6, "afg": 0, "pafg": 0.0, "cron": 0}, {"n": "Historia Económica y Empresarial", "casos": 1, "pct": 0.4, "dur": 24.0, "perm": 39.5, "med": 15.5, "afg": 1, "pafg": 100.0, "cron": 0}, {"n": "Derecho de Daños", "casos": 1, "pct": 0.4, "dur": 24.0, "perm": 38.9, "med": 14.9, "afg": 0, "pafg": 0.0, "cron": 0}, {"n": "Comunicación Política y Asuntos Públicos", "casos": 1, "pct": 0.4, "dur": 24.0, "perm": 37.2, "med": 13.2, "afg": 1, "pafg": 100.0, "cron": 0}, {"n": "Innovación y Diseño", "casos": 1, "pct": 0.4, "dur": 13.0, "perm": 24.3, "med": 11.3, "afg": 1, "pafg": 100.0, "cron": 0}, {"n": "Ingeniería Industrial e Inv. de Operaciones", "casos": 1, "pct": 0.4, "dur": 24.0, "perm": 34.8, "med": 10.8, "afg": 1, "pafg": 100.0, "cron": 0}], "resp_estado": {"labels": ["AFG/Tesis", "Regular"], "univ": [169, 104], "v": [27, 7], "tasa": [16.0, 6.7]}, "razon": {"Trabajo de titulación (tesis, equipo, profesor guía)": 12, "Laboral y económico": 12, "Familia y salud": 8, "Cambios personales y motivación": 3, "No percibe retraso": 1, "Procesos institucionales": 1}, "atrib": {"Personal (completa o principal)": 21, "Institucional (completa o principal)": 8, "Ambos por igual": 8}, "etapa": {"Durante las asignaturas": 3, "Al terminar las asignaturas": 9, "Al iniciar la tesis o proyecto": 7, "Durante el desarrollo de la tesis": 11, "Al entregar la tesis": 6, "No lo tiene claro": 1}, "factores": [{"n": "Exigencias laborales", "media": 3.16, "alto": 18, "pa": 48.6, "pb": 40.5}, {"n": "Dificultades con la tesis o proyecto final", "media": 2.89, "alto": 13, "pa": 35.1, "pb": 51.4}, {"n": "Cambios personales importantes", "media": 2.49, "alto": 9, "pa": 24.3, "pb": 51.4}, {"n": "Responsabilidades familiares o de cuidado", "media": 2.46, "alto": 10, "pa": 27.0, "pb": 59.5}, {"n": "Pérdida de motivación", "media": 2.05, "alto": 5, "pa": 13.5, "pb": 70.3}, {"n": "Problemas de salud física o mental", "media": 1.97, "alto": 8, "pa": 21.6, "pb": 73.0}, {"n": "Disponibilidad del profesor guía", "media": 1.76, "alto": 3, "pa": 8.1, "pb": 75.7}, {"n": "Dificultades académicas", "media": 1.68, "alto": 3, "pa": 8.1, "pb": 81.1}, {"n": "Dificultades económicas", "media": 1.59, "alto": 4, "pa": 10.8, "pb": 81.1}], "riesgo": {"Sí": 22, "No": 11, "No está seguro/a": 4}, "solicito": {"No": 20, "Sí": 17}, "prob": {"Muy probable": 14, "Probable": 13, "Ni probable ni improbable": 7, "Improbable": 2, "Muy improbable": 1}, "apoyo_imp": {"Apoyo del profesor guía": 13, "Metodológico": 12, "Flexibilidad de plazos": 12, "Administrativo": 10, "Académico": 8, "Salud Mental": 6, "Económico": 3}, "apoyo_fac": {"Reuniones periódicas de seguimiento": 23, "Asesoría metodológica": 13, "Mayor flexibilidad administrativa": 10, "Orientación para planificar el trabajo": 8, "Apoyo orientado a Salud": 4, "Apoyo económico": 1}, "informado": {"Completa o suficientemente": 19, "Moderadamente": 9, "Poco o nada": 9}, "oport": {"Siempre": 9, "Frecuentemente": 11, "Algunas veces": 4, "Rara vez": 12, "Nunca": 1}, "aquien": {"Siempre": 15, "La mayoría de las veces": 10, "Algunas veces": 8, "Nunca": 4}, "claridad": {"0": 5, "1": 9, "2": 3, "3": 6, "4": 14}, "citems": {"c1": 19, "c2": 25, "c3": 20, "c4": 25}, "actores": [{"n": "Profesor(a) guía o supervisor(a)", "nn": 35, "media": 3.8, "b": 23, "r": 8, "m": 4}, {"n": "Dirección del programa", "nn": 37, "media": 3.41, "b": 19, "r": 11, "m": 7}, {"n": "Coordinación administrativa", "nn": 37, "media": 3.49, "b": 22, "r": 8, "m": 7}], "temas": {"t_equipo": 8, "t_info": 17, "t_cierre_ok": 6, "t_cierre_espera": 3, "t_anticipa": 4, "t_seguim": 11}, "x_exceso_etapa": {"Al entregar la tesis": [6, 11.2], "Al iniciar la tesis o proyecto": [6, 32.9], "Al terminar las asignaturas": [9, 14.8], "Durante el desarrollo de la tesis": [9, 14.8], "Durante las asignaturas": [3, 9.7], "No lo tiene claro": [1, 9.7]}, "x_razon_estado": {"Cambios personales y motivación": [1, 2], "Familia y salud": [7, 1], "Laboral y económico": [7, 2], "No percibe retraso": [0, 1], "Procesos institucionales": [0, 1], "Trabajo de titulación (tesis, equipo, profesor guía)": [12, 0]}, "x_claridad_atrib": {"Ambos por igual": [8, 1.88], "Institucional (completa o principal)": [8, 1.88], "Personal (completa o principal)": [21, 2.81]}, "cron_prog": {"Data science": 15, "Historia": 9, "Filosofía política y ética": 5, "Dirección y gestión tributaria": 2, "Evaluación y gestión de proyectos": 2, "Ciberseguridad": 2, "Historia del arte": 2, "Derecho laboral y seguridad social": 1, "Ciencias del diseño": 1, "Ciencias de la ingeniería": 1, "Chief data officer": 1, "Administración y estrategia": 1, "Inteligencia artificial": 1, "Psicología positiva aplicada": 1, "Regulación": 1}, "doc": {"prog": [{"n": "Administración de Empresas (Ph.D. in Management)", "casos": 4, "dur": 48.7, "perm": 75.7, "exc": 27.0, "reg": 3, "afg": 1}, {"n": "Finanzas", "casos": 2, "dur": 48.0, "perm": 75.7, "exc": 27.7, "reg": 2, "afg": 0}], "fac": {"Exigencias laborales": 3.0, "Responsabilidades familiares o de cuidado": 3.0, "Problemas de salud física o mental": 2.67, "Dificultades económicas": 3.33, "Dificultades académicas": 2.67, "Dificultades con la tesis o proyecto final": 3.67, "Disponibilidad del profesor guía": 3.33, "Cambios personales importantes": 3.33, "Pérdida de motivación": 3.0}}};
+const PALETTE = ['#1d6068', '#4ba3a8', '#c97f4a', '#c8a256', '#b85470', '#b8dde0', '#0a3a3f', '#7a9999'];
+const TEAL = '#1d6068', TEAL2 = '#4ba3a8', WARM = '#c97f4a', GOLD = '#c8a256', ROSE = '#b85470', PALE = '#b8dde0';
+Chart.defaults.font.family = "'Inter', sans-serif";
+Chart.defaults.font.size = 12;
+Chart.defaults.color = '#555';
+Chart.defaults.plugins.legend.labels.usePointStyle = true;
+Chart.defaults.plugins.legend.labels.padding = 14;
+Chart.defaults.plugins.legend.labels.font = { size: 11, weight: '500' };
+const NE = 37;
+const f1 = n => Number(n).toLocaleString('es-CL', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+const f0 = n => Number(n).toLocaleString('es-CL');
+const f2 = n => Number(n).toLocaleString('es-CL', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const CH = {};
+function mk(id, cfg) {
+  const c = document.getElementById(id);
+  if (!c) return;
+  if (CH[id]) { CH[id].destroy(); }
+  CH[id] = new Chart(c, cfg);
+}
+const TT = { backgroundColor: '#0a3a3f', padding: 12, cornerRadius: 0, titleFont: { weight: '600' }, bodyFont: { size: 12 } };
+function opts(o = {}) {
+  const base = { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: TT }, scales: {} };
+  return Object.assign(base, o);
+}
+// barras simples. unit: 'n' (personas, % sobre NE) | 'pct' | 'val' (valor directo con decimales)
+function bar(id, labels, values, o = {}) {
+  const horiz = o.horiz !== false;
+  const color = o.color || TEAL;
+  const lab = o.label || (c => {
+    const v = horiz ? c.parsed.x : c.parsed.y;
+    if (o.unit === 'pct') return f1(v) + '%';
+    if (o.unit === 'val') return f1(v) + (o.suffix || '');
+    if (o.unit === 'v2') return f2(v);
+    return v + ' personas (' + f1(100 * v / (o.base || NE)) + '%)';
+  });
+  const tickfmt = o.unit === 'pct' ? (v => v + '%') : undefined;
+  mk(id, { type: 'bar', data: { labels, datasets: [{ data: values, backgroundColor: Array.isArray(color) ? color : labels.map(() => color), borderWidth: 0, maxBarThickness: 28 }] },
+    options: opts({ indexAxis: horiz ? 'y' : 'x',
+      plugins: { legend: { display: false }, tooltip: Object.assign({}, TT, { callbacks: { label: lab } }) },
+      scales: { x: { grid: { display: !horiz ? false : true, color: '#eee' }, ticks: (horiz && tickfmt) ? { callback: tickfmt } : {}, beginAtZero: true, max: horiz ? o.max : undefined }, y: { grid: { display: horiz ? false : true, color: '#eee' }, ticks: (!horiz && tickfmt) ? { callback: tickfmt } : {}, beginAtZero: true, max: horiz ? undefined : o.max } } }) });
+}
+function stack(id, labels, sets, o = {}) {
+  const horiz = o.horiz !== false;
+  mk(id, { type: 'bar', data: { labels, datasets: sets.map((s, i) => ({ label: s.label, data: s.data, backgroundColor: s.color || PALETTE[i], borderWidth: 0, maxBarThickness: 30 })) },
+    options: opts({ indexAxis: horiz ? 'y' : 'x',
+      plugins: { legend: { display: true, position: 'bottom' }, tooltip: TT },
+      scales: { x: { stacked: true, grid: { display: !horiz ? false : true, color: '#eee' } }, y: { stacked: true, grid: { display: horiz ? false : true, color: '#eee' } } } }) });
+}
+function donut(id, obj, colors) {
+  const labels = Object.keys(obj), vals = Object.values(obj), tot = vals.reduce((a, b) => a + b, 0);
+  mk(id, { type: 'doughnut', data: { labels, datasets: [{ data: vals, backgroundColor: colors || PALETTE, borderColor: '#fff', borderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, cutout: '58%', plugins: { legend: { position: 'bottom' }, tooltip: Object.assign({}, TT, { callbacks: { label: c => c.label + ': ' + c.parsed + ' (' + f1(100 * c.parsed / tot) + '%)' } }) } } });
+}
+const short = (s, n = 38) => s.length > n ? s.slice(0, n - 1) + '…' : s;
+
+function renderMag() {
+  const D = DB;
+  // 01
+  stack('ch-cohorte', D.cohorte.labels, [{ label: 'AFG / Tesis', data: D.cohorte.afg, color: TEAL }, { label: 'Regular', data: D.cohorte.reg, color: TEAL2 }], { horiz: false });
+  bar('ch-bins', D.bins.labels, D.bins.values, { horiz: false, color: [TEAL2, TEAL, WARM, ROSE], base: 273 });
+  bar('ch-med-cohorte', D.cohorte.labels, D.cohorte.mediana, { horiz: false, unit: 'val', suffix: ' meses', color: TEAL });
+  // 02
+  const big = D.prog.filter(p => p.casos >= 5);
+  stack('ch-prog', big.map(p => short(p.n)), [{ label: 'AFG / Tesis', data: big.map(p => p.afg), color: TEAL }, { label: 'Regular', data: big.map(p => p.casos - p.afg), color: TEAL2 }]);
+  const bm = big.slice().sort((a, b) => b.med - a.med);
+  bar('ch-prog-med', bm.map(p => short(p.n)), bm.map(p => p.med), { unit: 'val', suffix: ' meses', color: bm.map(p => p.med >= 20 ? ROSE : TEAL) });
+  const t = document.getElementById('tbl-prog');
+  t.innerHTML = '<thead><tr><th>Programa</th><th>Casos</th><th>% nómina</th><th>Duración (meses)</th><th>Permanencia prom.</th><th>Mediana meses sobre duración</th><th>AFG/Tesis</th><th>≥24 m</th></tr></thead><tbody>' +
+    D.prog.map(p => '<tr><td>' + p.n + '</td><td>' + p.casos + '</td><td>' + f1(p.pct) + '%</td><td>' + f1(p.dur) + '</td><td>' + f1(p.perm) + '</td><td>' + f1(p.med) + '</td><td>' + p.afg + '</td><td>' + p.cron + '</td></tr>').join('') +
+    '<tr class="total"><td>Total Magíster</td><td>273</td><td>100,0%</td><td></td><td>37,2</td><td>11,7</td><td>169</td><td>45</td></tr></tbody>';
+  // 03
+  bar('ch-tasa-cohorte', D.cohorte.labels.map((l, i) => l + ' (' + D.cohorte.resp[i] + ' de ' + D.cohorte.univ[i] + ')'), D.cohorte.tasa, { unit: 'pct', color: TEAL, max: 40 });
+  bar('ch-tasa-estado', D.resp_estado.labels.map((l, i) => l + ' (' + D.resp_estado.v[i] + ' de ' + D.resp_estado.univ[i] + ')'), D.resp_estado.tasa, { unit: 'pct', color: [TEAL, TEAL2], max: 40 });
+  // 04
+  const rz = Object.entries(D.razon).sort((a, b) => b[1] - a[1]);
+  bar('ch-razon', rz.map(r => short(r[0], 42)), rz.map(r => r[1]), { color: TEAL });
+  donut('ch-atrib', D.atrib, [TEAL, TEAL2, WARM]);
+  const fs = D.factores.slice().sort((a, b) => b.pa - a.pa);
+  bar('ch-factores', fs.map(f => f.n), fs.map(f => f.pa), { unit: 'pct', color: fs.map(f => f.pa >= 30 ? TEAL : TEAL2),
+    label: c => { const f = fs[c.dataIndex]; return f1(f.pa) + '% con 4 o 5 (' + f.alto + ' personas) · promedio ' + f2(f.media); } });
+  const ordE = ['Durante las asignaturas', 'Al terminar las asignaturas', 'Al iniciar la tesis o proyecto', 'Durante el desarrollo de la tesis', 'Al entregar la tesis', 'No lo tiene claro'];
+  bar('ch-etapa', ordE, ordE.map(k => D.etapa[k]), { horiz: false, color: [TEAL2, TEAL, TEAL, TEAL, TEAL, PALE] });
+  // 05
+  const ai = Object.entries(D.apoyo_imp).sort((a, b) => b[1] - a[1]);
+  bar('ch-apoyo-imp', ai.map(r => r[0]), ai.map(r => r[1]), { color: TEAL });
+  const af = Object.entries(D.apoyo_fac).sort((a, b) => b[1] - a[1]);
+  bar('ch-apoyo-fac', af.map(r => r[0]), af.map(r => r[1]), { color: af.map((r, i) => i === 0 ? WARM : TEAL) });
+  donut('ch-riesgo', D.riesgo, [TEAL, TEAL2, PALE]);
+  const po = ['Muy probable', 'Probable', 'Ni probable ni improbable', 'Improbable', 'Muy improbable'];
+  bar('ch-prob', po, po.map(k => D.prob[k] || 0), { horiz: false, color: [TEAL, TEAL2, PALE, GOLD, WARM] });
+  // 06
+  const ci = [['Se siente informado(a)', D.citems.c1], ['Conoce el reglamento', D.citems.c2], ['Información oportuna', D.citems.c3], ['Sabe a quién acudir', D.citems.c4]];
+  bar('ch-citems', ci.map(r => r[0]), ci.map(r => 100 * r[1] / NE), { unit: 'pct', color: TEAL, max: 100 });
+  bar('ch-claridad', ['0 puntos', '1 punto', '2 puntos', '3 puntos', '4 puntos'], [0, 1, 2, 3, 4].map(k => D.claridad[String(k)] || 0), { horiz: false, color: [ROSE, WARM, PALE, TEAL2, TEAL] });
+  const oo = ['Siempre', 'Frecuentemente', 'Algunas veces', 'Rara vez', 'Nunca'];
+  bar('ch-oport', oo, oo.map(k => D.oport[k] || 0), { horiz: false, color: [TEAL, TEAL2, PALE, WARM, ROSE] });
+  const aq = ['Siempre', 'La mayoría de las veces', 'Algunas veces', 'Nunca'];
+  bar('ch-aquien', aq, aq.map(k => D.aquien[k] || 0), { horiz: false, color: [TEAL, TEAL2, WARM, ROSE] });
+  stack('ch-actores', D.actores.map(a => a.n + ' (n = ' + a.nn + ')'), [
+    { label: 'Bueno o muy bueno', data: D.actores.map(a => a.b), color: TEAL }, { label: 'Regular', data: D.actores.map(a => a.r), color: PALE }, { label: 'Malo o muy malo', data: D.actores.map(a => a.m), color: ROSE }]);
+  // 07
+  const tl = { t_info: 'Información, plazos y respuesta oportuna', t_seguim: 'Seguimiento y acompañamiento', t_equipo: 'Problemas de trabajo en equipo', t_anticipa: 'Preparar la titulación antes', t_cierre_ok: 'Terminó o defensa aprobada, espera cierre', t_cierre_espera: 'Espera fecha de defensa o respuesta' };
+  const tt = Object.entries(D.temas).filter(r => tl[r[0]]).sort((a, b) => b[1] - a[1]);
+  bar('ch-temas', tt.map(r => tl[r[0]]), tt.map(r => r[1]), { color: TEAL });
+  // 08
+  const eo = ['Durante las asignaturas', 'Al terminar las asignaturas', 'Al iniciar la tesis o proyecto', 'Durante el desarrollo de la tesis', 'Al entregar la tesis'];
+  bar('ch-x-etapa', eo.map(k => k + ' (n = ' + D.x_exceso_etapa[k][0] + ')'), eo.map(k => D.x_exceso_etapa[k][1]), { unit: 'val', suffix: ' meses', color: eo.map(k => k === 'Al iniciar la tesis o proyecto' ? ROSE : TEAL) });
+  const rk = Object.entries(D.x_razon_estado).sort((a, b) => (b[1][0] + b[1][1]) - (a[1][0] + a[1][1]));
+  stack('ch-x-razon', rk.map(r => short(r[0], 40)), [{ label: 'AFG / Tesis', data: rk.map(r => r[1][0]), color: TEAL }, { label: 'Regular', data: rk.map(r => r[1][1]), color: TEAL2 }]);
+  const xa = Object.entries(D.x_claridad_atrib);
+  bar('ch-x-claridad', xa.map(r => r[0] + ' (n = ' + r[1][0] + ')'), xa.map(r => r[1][1]), { unit: 'v2', color: [TEAL, TEAL2, WARM], max: 4 });
+}
+function renderDoc() {
+  const d = DB.doc;
+  document.getElementById('tbl-doc').innerHTML = '<thead><tr><th>Programa</th><th>Casos</th><th>Duración oficial</th><th>Permanencia</th><th>Meses sobre duración</th><th>Estado</th></tr></thead><tbody>' +
+    d.prog.map(p => '<tr><td>' + p.n + '</td><td>' + p.casos + '</td><td>' + f1(p.dur) + '</td><td>' + f1(p.perm) + '</td><td>' + f1(p.exc) + '</td><td>' + p.reg + ' regulares' + (p.afg ? ', ' + p.afg + ' AFG/Tesis' : '') + '</td></tr>').join('') +
+    '<tr class="total"><td>Total</td><td>6</td><td></td><td></td><td></td><td>5 regulares, 1 AFG/Tesis</td></tr></tbody>';
+  const fe = Object.entries(d.fac).sort((a, b) => b[1] - a[1]);
+  bar('ch-doc-fac', fe.map(r => r[0]), fe.map(r => r[1]), { unit: 'v2', color: TEAL, max: 5 });
+}
+function setNivel(n) {
+  document.body.classList.remove('nivel-MAG', 'nivel-DOC');
+  document.body.classList.add('nivel-' + n);
+  document.querySelectorAll('.periodo-tab').forEach(b => {
+    const a = b.dataset.nivel === n; b.classList.toggle('active', a); b.setAttribute('aria-selected', a ? 'true' : 'false');
+  });
+  document.querySelectorAll('.nav a').forEach(a => a.classList.remove('active'));
+  const first = document.querySelector('.nav a.' + (n === 'MAG' ? 'mag-only' : 'doc-only'));
+  if (first) first.classList.add('active');
+  setTimeout(() => { if (n === 'MAG') renderMag(); else renderDoc(); }, 60);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.periodo-tab').forEach(b => b.addEventListener('click', () => { if (!b.classList.contains('active')) setNivel(b.dataset.nivel); }));
+renderMag();
+const navLinks = document.querySelectorAll('.nav a');
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  let curr = '';
+  sections.forEach(s => { if (s.offsetParent === null) return; if (window.scrollY >= s.offsetTop - 100) curr = s.id; });
+  navLinks.forEach(a => { if (a.offsetParent !== null) a.classList.toggle('active', a.getAttribute('href') === '#' + curr); });
+});
+</script>
+</body>
+</html>
